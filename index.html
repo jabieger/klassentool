@@ -498,8 +498,8 @@ width: 28px; height: 24px;}
     @page{ size:A4; margin:0; }
 
     /* Sitzplan-Druck: schwarz-weiß, keine Markierungsfarben, kräftigere Umrandung, volle Breite, gleich große Kästchen */
-    #printArea .sp-board{ max-width:none; width:100%; text-align:center; margin:32px 0 20px; }
-    #printArea .sp-print-grid{ max-width:none; width:100%; }
+    #printArea .sp-board{ max-width:none; width:100%; text-align:center; margin:20px 0 0; }
+    #printArea .sp-print-grid{ max-width:none; width:100%; margin-top:32px; }
     #printArea .sp-print-grid .sp-seat-row{ width:100%; }
     #printArea .sp-print-grid .sp-seat{
       flex:1; width:auto; border-width:2px; border-color:#1B1C19;
@@ -518,79 +518,6 @@ width: 28px; height: 24px;}
   @media (max-width: 430px){
     .view-tabs{ max-width:100%; }
     .view-tabs button{ padding:0 7px; font-size:12px; }
-  }
-
-  /* ---- Stunde-Ansicht: eine kompakte Spalte (Infos, Nacharbeit, ToDos) ---- */
-  #stundeView{ padding:0 18px; }
-  .st-wrap{ max-width:480px; margin:0 auto; }
-  .st-col{ margin-bottom:18px; border-radius:10px; }
-  .st-col.drop{ background:rgba(36,84,199,.04); box-shadow:0 0 0 6px rgba(36,84,199,.04); }
-  .st-col h2{ margin:0 0 6px; font-size:15px; font-weight:600; display:flex; justify-content:space-between; align-items:baseline; }
-  .st-col h2.st-na-head{ margin-top:14px; }
-  .st-count{ font-size:12px; font-weight:400; color:var(--muted); }
-  .st-add{ display:flex; align-items:center; gap:10px; margin-bottom:6px; border-bottom:1px solid var(--line); }
-  .st-add:focus-within{ border-bottom-color:var(--ink); }
-  .st-add input{ flex:1; min-width:0; border:none; background:transparent; padding:7px 0; font:inherit; font-size:16px; color:var(--ink); }
-  .st-add input:focus{ outline:none; }
-  .st-add .st-add-go{ border:none; background:transparent; color:var(--ink); font-size:22px; line-height:1; width:28px; height:30px; cursor:pointer; flex-shrink:0; padding:0; }
-  .st-add .st-add-go:disabled{ opacity:.3; cursor:default; }
-  .st-list{ list-style:none; margin:0; padding:0; min-height:4px; }
-  .st-open:empty::before{ content:attr(data-empty); display:block; padding:6px 0; font-size:13px; color:var(--muted); }
-  .st-item{ display:flex; align-items:center; gap:2px; border-bottom:1px solid var(--line); }
-  .st-item:last-child{ border-bottom:none; }
-  .st-grip{
-    width:24px; height:36px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    color:var(--muted); font-size:14px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
-  }
-  .st-grip.off{ visibility:hidden; pointer-events:none; }
-  .st-check{
-    position:relative; width:22px; height:22px; border-radius:50%; border:1.5px solid #BDBAAE; background:var(--surface);
-    color:#fff; font-size:12px; font-weight:700; cursor:pointer; flex-shrink:0; padding:0; line-height:1; margin-right:6px;
-  }
-  .st-check::after{ content:""; position:absolute; inset:-8px; } /* größere Tippfläche */
-  .st-item.done .st-check{ background:var(--ink); border-color:var(--ink); }
-  .st-item.done{ transition:background .2s ease; }
-  .st-text{ flex:1; min-width:0; padding:7px 4px; font-size:15px; line-height:1.3; word-break:break-word; border-radius:6px; }
-  .st-text:focus{ outline:none; background:var(--stripe); }
-  .st-item.done .st-text{ color:var(--muted); text-decoration:line-through; }
-  .st-del{ border:none; background:transparent; color:var(--muted); font-size:14px; width:30px; height:30px; cursor:pointer; flex-shrink:0; }
-  /* Offene Infos: weiches Salbeigrün; Nacharbeiten: weiches Rosa */
-  .st-col[data-kind="info"] .st-open .st-item{ background:#EEF3E8; border:1px solid #D2E0C6; border-radius:8px; margin-bottom:4px; }
-  .st-col[data-kind="info"] .st-open .st-item .st-check{ border-color:#9DB88C; }
-  .st-na-list .st-item{ background:#F8EAE7; border:1px solid #EBCFC9; border-radius:8px; margin-bottom:4px; }
-  .st-na-list .st-item .st-check{ border-color:#D3A29B; }
-  .st-col[data-kind="info"] .st-open .st-item.done, .st-na-list .st-item.done{ background:var(--stripe); border-color:var(--line); }
-  .st-col[data-kind="info"] .st-item.done .st-check, .st-na-list .st-item.done .st-check{ border-color:var(--ink); }
-  .st-na-list .st-text{ display:flex; align-items:baseline; cursor:pointer; }
-  .st-na-detail{ margin-left:auto; padding-left:10px; font-size:13px; color:#7A3B35; white-space:nowrap; }
-  .st-item.done .st-na-detail{ color:inherit; }
-  /* Nacharbeit-Eingabe: Der Text-Link neben dem Feld schaltet die Zeile zur Schülerauswahl um */
-  .st-na-toggle{
-    border:none; border-bottom:1px solid var(--muted); background:none; font:inherit; font-size:12px; color:var(--muted);
-    padding:0; cursor:pointer; flex-shrink:0; white-space:nowrap; line-height:1.2;
-  }
-  .st-na-toggle.open{ color:var(--ink); border-bottom-color:var(--ink); font-weight:600; }
-  .st-add .st-na-pupil{ display:none; flex:1; min-width:0; font:inherit; font-size:16px; padding:7px 0; border:none; background:transparent; color:var(--ink); }
-  .st-add.na-mode input{ display:none; }
-  .st-add.na-mode .st-na-pupil{ display:block; }
-  .st-na-panel{ display:none; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 8px; }
-  .st-na-panel.show{ display:flex; }
-  .st-stepper{ display:flex; align-items:center; border:1px solid var(--line); border-radius:8px; background:var(--surface); overflow:hidden; }
-  .st-stepper button{ border:none; background:transparent; width:34px; height:30px; font:inherit; font-size:18px; font-weight:600; color:var(--ink); cursor:pointer; }
-  .st-stepper button:disabled{ opacity:.3; cursor:default; }
-  .st-stepper .st-na-min{ min-width:58px; text-align:center; font-size:14px; font-weight:600; }
-  .st-seg{ display:flex; background:var(--stripe); border:1px solid var(--line); border-radius:8px; padding:2px; }
-  .st-seg button{ border:none; background:transparent; height:26px; padding:0 12px; font:inherit; font-size:13px; font-weight:600; color:var(--muted); border-radius:6px; cursor:pointer; }
-  .st-seg button.on{ background:var(--ink); color:#fff; }
-  .st-done-toggle{
-    display:block; background:none; border:none; margin:0; padding:8px 0 0; text-align:left;
-    font:inherit; font-size:12px; color:var(--muted); cursor:pointer;
-  }
-  .st-item.dragging{ display:none; }
-  .st-ph{ height:36px; border:1.5px dashed var(--accent); border-radius:8px; background:#E4EAFB; margin-bottom:4px; }
-  .st-ghost{
-    position:fixed; z-index:300; pointer-events:none; background:var(--surface); border:1px solid var(--line); border-radius:8px;
-    box-shadow:0 8px 24px rgba(0,0,0,.18); opacity:.96;
   }
 
   /* ---- Zufall-Ansicht ---- */
@@ -647,8 +574,8 @@ width: 28px; height: 24px;}
   .sp-plantitle{ font-size:19px; font-weight:700; margin-bottom:2px; align-self:flex-start; }
   .sp-planmeta{ font-size:12.5px; color:var(--muted); margin-bottom:16px; align-self:flex-start; }
   .sp-board{
-    width:100%; max-width:560px; text-align:center; padding:8px 0 16px; color:var(--muted);
-    font-size:12.5px; border-bottom:2px solid var(--line); margin-bottom:18px;
+    width:100%; max-width:560px; text-align:center; padding:16px 0 8px; color:var(--muted);
+    font-size:12.5px; border-top:2px solid var(--line); margin-top:18px;
   }
   .sp-grid{ display:flex; flex-direction:column; gap:9px; width:100%; max-width:560px; }
   .sp-seat-row{ display:flex; gap:9px; justify-content:center; }
@@ -688,8 +615,7 @@ width: 28px; height: 24px;}
   <div class="header-left">
     <div class="class-tabs" id="classTabs"></div>
     <div class="view-tabs" id="viewTabs">
-      <button data-view="stunde" class="active">📌 Stunde</button>
-      <button data-view="erfassung">📋 Erfassung</button>
+      <button data-view="erfassung" class="active">📋 Erfassung</button>
       <button data-view="sitzplan">🪑 Sitzplan</button>
       <button data-view="zufall">🎲 Zufall</button>
     </div>
@@ -699,44 +625,7 @@ width: 28px; height: 24px;}
   </div>
 </header>
 
-<div id="stundeView">
-  <div class="st-wrap">
-    <section class="st-col" data-kind="info">
-      <h2><span>Infos</span><span class="st-count">0</span></h2>
-      <form class="st-add">
-        <input type="text" placeholder="Neue Info …" enterkeyhint="done" autocomplete="off" aria-label="Neue Info">
-        <select class="st-na-pupil" aria-label="Schüler für Nacharbeit"></select>
-        <button type="button" class="st-na-toggle" aria-label="Nacharbeit eintragen">Nacharbeit</button>
-        <button type="submit" class="st-add-go" aria-label="Info hinzufügen">+</button>
-      </form>
-      <div class="st-na-panel">
-        <div class="st-stepper">
-          <button type="button" data-step="-10" aria-label="10 Minuten weniger">−</button>
-          <span class="st-na-min">10 Min.</span>
-          <button type="button" data-step="10" aria-label="10 Minuten mehr">+</button>
-        </div>
-        <div class="st-seg">
-          <button type="button" data-day="Donnerstag" aria-label="Donnerstag">Do</button>
-          <button type="button" data-day="Freitag" aria-label="Freitag">Fr</button>
-        </div>
-      </div>
-      <ul class="st-list st-open" data-empty="Keine Infos"></ul>
-      <h2 class="st-na-head"><span>Nacharbeit</span><span class="st-count st-na-count">0</span></h2>
-      <ul class="st-list st-na-list"></ul>
-      <button type="button" class="st-done-toggle"></button>
-      <ul class="st-list st-done"></ul>
-    </section>
-    <section class="st-col" data-kind="todo">
-      <h2><span>ToDos</span><span class="st-count">0</span></h2>
-      <form class="st-add"><input type="text" placeholder="Neues ToDo …" enterkeyhint="done" autocomplete="off" aria-label="Neues ToDo"><button type="submit" class="st-add-go" aria-label="ToDo hinzufügen">+</button></form>
-      <ul class="st-list st-open" data-empty="Nichts zu tun"></ul>
-      <button type="button" class="st-done-toggle"></button>
-      <ul class="st-list st-done"></ul>
-    </section>
-  </div>
-</div>
-
-<div id="erfassungView" style="display:none;">
+<div id="erfassungView">
 <div class="cl-toolbar" id="clToolbar">
   <div class="datamode-toggle" id="dataModeToggle">
     <button class="active" data-mode="muendl">🗣️ Mündlich</button>
@@ -748,6 +637,7 @@ width: 28px; height: 24px;}
       <button class="cl-addbtn" id="clAddBtn" title="Neue Checkliste anlegen">+</button>
     </div>
     <span class="cl-archive-line" id="clArchiveLine" style="display:none;"></span>
+    <button class="today-btn" id="clWidgetBtn" title="Offene Checklisten an die Erinnerungen senden" style="font-size:12px; font-weight:700; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:8px; height:28px; padding:0 10px; cursor:pointer;">Zu Erinnerungen</button>
   </div>
   <div class="datepicker">
     <span class="weekday" id="weekdayLabel"></span>
@@ -831,8 +721,8 @@ width: 28px; height: 24px;}
     <div class="sp-main">
       <div class="sp-plantitle" id="spPlanTitle"></div>
       <div class="sp-planmeta" id="spPlanMeta"></div>
-      <div class="sp-board">Tafel / Whiteboard</div>
       <div id="spGrid" class="sp-grid"></div>
+      <div class="sp-board">Tafel / Whiteboard</div>
       <div class="sp-unassigned-zone" id="spUnassignedZone">
         <h2>Nicht zugeordnet</h2>
         <div id="spUnassignedChips" class="sp-unassigned-chips"></div>
@@ -978,6 +868,15 @@ width: 28px; height: 24px;}
         <button id="exportJsonBtn" class="today-btn" style="padding:9px 14px;">Komplettsicherung exportieren</button>
         <button id="importJsonBtn" class="today-btn" style="padding:9px 14px; margin-top:8px;">Komplettsicherung importieren</button>
         <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+      </div>
+
+      <div class="settings-section">
+        <h3>Erinnerungen (Scriptable)</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">Schickt die noch nicht komplett abgehakten Checklisten (nur Klasse, Listenname und Anzahl offener Schüler – keine Schülernamen) über dein Scriptable-Skript an die Erinnerungen. Dabei öffnet sich kurz Scriptable; danach einfach zurück ins Klassentool wechseln. Auch über „Zu Erinnerungen“ in der Checklisten-Leiste erreichbar.</p>
+        <label style="font-size:12.5px; color:var(--muted); display:block; margin-bottom:4px;">Name des Scriptable-Skripts</label>
+        <input type="text" id="widgetScriptName" placeholder="z. B. KT-Sync" autocomplete="off" style="width:100%; box-sizing:border-box; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; margin-bottom:8px;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:10px;"><input type="checkbox" id="widgetAutoChk"> Automatisch senden, wenn eine Checkliste komplett abgehakt ist</label>
+        <button id="widgetSendBtn" class="today-btn" style="padding:9px 14px;">Offene Checklisten zu Erinnerungen senden</button>
       </div>
 
       <div class="settings-section">
@@ -1966,7 +1865,6 @@ width: 28px; height: 24px;}
     renderClassTabs();
     renderTable();
     spSelection = null;
-    if(currentView === "stunde") renderStundeView();
     if(currentView === "sitzplan") renderSitzplanView();
     if(currentView === "zufall") renderZufallView();
     if(document.getElementById("settingsOverlay").classList.contains("show")){
@@ -3004,7 +2902,7 @@ sonstVorschlaege.length = 0;
   // ==================================================================
   // ---- Sitzplan (pro Klasse, mehrere Pläne möglich) ----
   // ==================================================================
-  let currentView = "stunde";
+  let currentView = "erfassung";
   let spSelection = null;
   let spLayoutEditMode = false;
   let spHighlightEditMode = false;
@@ -3019,6 +2917,13 @@ sonstVorschlaege.length = 0;
   function spFirstName(fullName){ return pupilFirstName(fullName); }
 
   function spSeatIndex(row, col, seatsPerRow){ return row * seatsPerRow + col; }
+  // Anzeige aus Lehrersicht (Tafel unten): Der Plan ist um 180° gedreht, also letzte Reihe oben und
+  // jede Reihe von rechts nach links. Die gespeicherten Platz-Indizes bleiben unverändert (Reihe 0 = an der Tafel).
+  function spDisplayRows(plan){
+    return Array.from({ length: plan.rows }, (_, r) =>
+      Array.from({ length: plan.seatsPerRow }, (_, col) => spSeatIndex(r, col, plan.seatsPerRow)).reverse()
+    ).reverse();
+  }
   function spSeatActive(plan, idx){ return !plan.disabled.includes(idx); }
   function spActiveSeatIndices(plan){
     const total = plan.rows * plan.seatsPerRow;
@@ -3236,11 +3141,10 @@ sonstVorschlaege.length = 0;
 
     const grid = document.getElementById("spGrid");
     grid.innerHTML = "";
-    for(let r = 0; r < plan.rows; r++){
+    spDisplayRows(plan).forEach(seatRow => {
       const rowEl = document.createElement("div");
       rowEl.className = "sp-seat-row";
-      for(let col = 0; col < plan.seatsPerRow; col++){
-        const idx = spSeatIndex(r, col, plan.seatsPerRow);
+      seatRow.forEach(idx => {
         const seatEl = document.createElement("div");
         const active = spSeatActive(plan, idx);
         const occupant = plan.assignment[idx];
@@ -3251,9 +3155,9 @@ sonstVorschlaege.length = 0;
         if(occupant) seatEl.title = pupilNaturalName(occupant);
         seatEl.addEventListener("click", () => spOnSeatClick(idx));
         rowEl.appendChild(seatEl);
-      }
+      });
       grid.appendChild(rowEl);
-    }
+    });
 
     const unassignedEl = document.getElementById("spUnassignedChips");
     unassignedEl.innerHTML = "";
@@ -3273,18 +3177,17 @@ sonstVorschlaege.length = 0;
     const c = activeClass();
     const plan = currentSitzplan();
     let gridHTML = "";
-    for(let r = 0; r < plan.rows; r++){
+    spDisplayRows(plan).forEach(seatRow => {
       gridHTML += `<div class="sp-seat-row">`;
-      for(let col = 0; col < plan.seatsPerRow; col++){
-        const idx = spSeatIndex(r, col, plan.seatsPerRow);
+      seatRow.forEach(idx => {
         const active = spSeatActive(plan, idx);
         const occupant = plan.assignment[idx];
         // Beim Drucken keine Markierungen anzeigen
         const cls = "sp-seat" + (!active ? " disabled" : occupant ? " filled" : "");
         gridHTML += `<div class="${cls}">${!active ? "" : escapeHTML(occupant ? spFirstName(occupant) : "·")}</div>`;
-      }
+      });
       gridHTML += `</div>`;
-    }
+    });
 
     document.getElementById("printArea").innerHTML = `
       <div class="print-page">
@@ -3292,8 +3195,8 @@ sonstVorschlaege.length = 0;
           <div class="pname">${escapeHTML(plan.name)}</div>
           <div class="pdate">${escapeHTML(c.name)}</div>
         </div>
-        <div class="sp-board">Tafel / Whiteboard</div>
         <div class="sp-grid sp-print-grid">${gridHTML}</div>
+        <div class="sp-board">Tafel / Whiteboard</div>
       </div>
     `;
     window.print();
@@ -3333,318 +3236,16 @@ sonstVorschlaege.length = 0;
   // ---- Ansichts-Umschalter (Tab-Leiste): alle Ansichten bleiben im DOM, es wird nur ein-/ausgeblendet ----
   function setView(view){
     currentView = view;
-    ["stunde", "erfassung", "sitzplan", "zufall"].forEach(n => {
+    ["erfassung", "sitzplan", "zufall"].forEach(n => {
       document.getElementById(n + "View").style.display = (n === view) ? "" : "none";
     });
     document.querySelectorAll("#viewTabs button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
-    if(view === "stunde") renderStundeView();
     if(view === "sitzplan") renderSitzplanView();
     if(view === "zufall") renderZufallView();
   }
   document.querySelectorAll("#viewTabs button").forEach(b => {
     b.addEventListener("click", () => setView(b.dataset.view));
   });
-
-  // ==================================================================
-  // ---- Stunde: Infos + ToDos pro Klasse (datumslos, verschiebbar) ----
-  // ==================================================================
-  // Datenmodell: c.todos = [{ id, text, kind: "info" | "todo", done }]; Array-Reihenfolge = Anzeigereihenfolge je Art.
-  // done=true heißt: abgehakt (ToDo) bzw. ausgeblendet (Info) und liegt im eingeklappten Bereich.
-  const ST_DONE_LABEL = { info: "Ausgeblendet", todo: "Erledigt" };
-  const stDoneOpen = { info: false, todo: false };
-  const stView = document.getElementById("stundeView");
-
-  function todosOf(c){ if(!Array.isArray(c.todos)) c.todos = []; return c.todos; }
-  function stFind(id){ return todosOf(activeClass()).find(t => t.id === id); }
-  function stCol(kind){ return stView.querySelector('.st-col[data-kind="' + kind + '"]'); }
-
-  function stBuildRow(t){
-    const li = document.createElement("li");
-    const pending = stPending.has(t.id); // gerade abgehakt: bleibt kurz grau/durchgestrichen in der offenen Liste stehen
-    li.className = "st-item" + (t.done ? " done" : "") + (pending ? " pending" : "");
-    li.dataset.id = t.id;
-    if(t.type) li.dataset.type = t.type;
-    if(!t.done || pending){
-      const grip = document.createElement("span");
-      grip.className = "st-grip" + (pending ? " off" : ""); grip.textContent = "⠿"; grip.title = "Zum Verschieben ziehen";
-      li.appendChild(grip);
-    }
-    const chk = document.createElement("button");
-    chk.type = "button"; chk.className = "st-check"; chk.textContent = t.done ? "✓" : "";
-    chk.setAttribute("aria-label", t.done ? "Wieder öffnen" : (t.kind === "info" ? "Ausblenden" : "Abhaken"));
-    li.appendChild(chk);
-    const txt = document.createElement("span");
-    txt.className = "st-text";
-    if(t.type === "nacharbeit" && (!t.done || pending)){ // Name links, Dauer und Tag rechts
-      const nm = document.createElement("span"); nm.className = "st-na-name"; nm.textContent = t.pupil;
-      const dt = document.createElement("span"); dt.className = "st-na-detail"; dt.textContent = t.minutes + " Minuten · " + t.day;
-      txt.append(nm, dt);
-    } else txt.textContent = t.text;
-    if(!t.done && t.type !== "nacharbeit") txt.contentEditable = "true"; // Nacharbeiten werden über das Formular bearbeitet
-    li.appendChild(txt);
-    const del = document.createElement("button");
-    del.type = "button"; del.className = "st-del"; del.textContent = "✕"; del.setAttribute("aria-label", "Löschen");
-    li.appendChild(del);
-    return li;
-  }
-
-  function renderStundeView(){
-    const list = todosOf(activeClass());
-    ["info", "todo"].forEach(kind => {
-      const col = stCol(kind);
-      const openUl = col.querySelector(".st-open"), doneUl = col.querySelector(".st-done");
-      const naUl = col.querySelector(".st-na-list"); // nur in der Info-Spalte
-      openUl.textContent = ""; doneUl.textContent = "";
-      if(naUl) naUl.textContent = "";
-      let open = 0, done = 0, naOpen = 0;
-      list.forEach(t => {
-        if(t.kind !== kind) return;
-        if(t.done && !stPending.has(t.id)){ done++; doneUl.appendChild(stBuildRow(t)); }
-        else {
-          const isNa = t.type === "nacharbeit" && naUl;
-          if(!t.done){ if(isNa) naOpen++; else open++; }
-          (isNa ? naUl : openUl).appendChild(stBuildRow(t)); // Nacharbeiten bilden eine eigene Gruppe unterhalb der Infos
-        }
-      });
-      if(naUl){
-        const show = naUl.children.length > 0;
-        naUl.style.display = show ? "" : "none";
-        col.querySelector(".st-na-head").style.display = show ? "" : "none";
-        col.querySelector(".st-na-count").textContent = naOpen;
-      }
-      col.querySelector(".st-count").textContent = open;
-      const tog = col.querySelector(".st-done-toggle");
-      tog.style.display = done ? "" : "none";
-      tog.textContent = (stDoneOpen[kind] ? "▾ " : "▸ ") + ST_DONE_LABEL[kind] + " (" + done + ")";
-      doneUl.style.display = (done && stDoneOpen[kind]) ? "" : "none";
-    });
-    stNaSync();
-  }
-
-  // ---- Nacharbeit-Vorlage: "[Vorname]: x Minuten Donnerstag/Freitag" (x = Vielfaches von 10) ----
-  // Nacharbeit-Modus: Das Eingabefeld der Info-Spalte wird zur Schülerauswahl, das "+" wird rot.
-  const stNa = { open: false, pupil: "", minutes: 10, day: "Donnerstag", editId: null };
-  const naForm = stView.querySelector('.st-col[data-kind="info"] .st-add');
-  const naToggle = naForm.querySelector(".st-na-toggle"), naSelect = naForm.querySelector(".st-na-pupil");
-  const naGo = naForm.querySelector(".st-add-go"), naPanel = stView.querySelector(".st-na-panel");
-  const naMinus = naPanel.querySelector('[data-step="-10"]'), naMinLabel = naPanel.querySelector(".st-na-min");
-
-  function stNaText(n){ return n.pupil + ": " + n.minutes + " Minuten " + n.day; }
-
-  function stNaSync(){
-    naToggle.classList.toggle("open", stNa.open);
-    naForm.classList.toggle("na-mode", stNa.open);
-    naPanel.classList.toggle("show", stNa.open);
-    const names = activeClass().pupils.map(pupilFirstName);
-    if(stNa.pupil && !names.includes(stNa.pupil)) names.push(stNa.pupil); // z. B. Schüler wurde inzwischen entfernt
-    naSelect.textContent = "";
-    const ph = document.createElement("option"); ph.value = ""; ph.textContent = "Schüler wählen …"; naSelect.appendChild(ph);
-    names.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = n; naSelect.appendChild(o); });
-    naSelect.value = stNa.pupil;
-    naMinLabel.textContent = stNa.minutes + " Min.";
-    naMinus.disabled = stNa.minutes <= 10;
-    naPanel.querySelectorAll("[data-day]").forEach(b => b.classList.toggle("on", b.dataset.day === stNa.day));
-    naGo.textContent = (stNa.open && stNa.editId) ? "✓" : "+";
-    naGo.disabled = stNa.open && !stNa.pupil;
-  }
-  naToggle.addEventListener("click", () => { // erneutes Antippen verlässt den Modus (und bricht eine Bearbeitung ab)
-    stNa.open = !stNa.open;
-    stNa.editId = null; stNa.pupil = "";
-    stNaSync();
-  });
-  naSelect.addEventListener("change", () => { stNa.pupil = naSelect.value; stNaSync(); });
-  naPanel.addEventListener("click", (e) => {
-    const s = e.target.closest("[data-step]"), d = e.target.closest("[data-day]");
-    if(s){ stNa.minutes = Math.max(10, stNa.minutes + (+s.dataset.step)); stNaSync(); }
-    else if(d){ stNa.day = d.dataset.day; stNaSync(); }
-  });
-  function stNaSubmit(){
-    if(!stNa.pupil) return;
-    const t = stNa.editId && stFind(stNa.editId);
-    if(t){
-      t.pupil = stNa.pupil; t.minutes = stNa.minutes; t.day = stNa.day; t.text = stNaText(stNa);
-    } else {
-      todosOf(activeClass()).push({
-        id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        kind: "info", type: "nacharbeit", pupil: stNa.pupil, minutes: stNa.minutes, day: stNa.day,
-        text: stNaText(stNa), done: false
-      });
-    }
-    stNa.editId = null; stNa.pupil = ""; // Modus bleibt aktiv; Minuten/Tag bleiben für den nächsten Schüler vorbelegt
-    saveClasses(); renderStundeView();
-  }
-  function stNaEdit(id){
-    const t = stFind(id); if(!t) return;
-    stNa.open = true; stNa.editId = id; stNa.pupil = t.pupil; stNa.minutes = t.minutes; stNa.day = t.day;
-    stNaSync();
-    naForm.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }
-
-  function stAdd(kind, text){
-    text = text.trim().replace(/\s+/g, " ");
-    if(!text) return;
-    todosOf(activeClass()).push({ id: "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, kind, done: false });
-    saveClasses(); renderStundeView();
-  }
-  // Abgehakte Einträge bleiben 1 s grau + durchgestrichen stehen, bevor sie in "Erledigt"/"Ausgeblendet" wandern.
-  const ST_MOVE_DELAY = 1000;
-  const stPending = new Map(); // id -> Timeout
-  function stCancelPending(id){
-    if(stPending.has(id)){ clearTimeout(stPending.get(id)); stPending.delete(id); }
-  }
-  function stToggleDone(id){
-    const t = stFind(id); if(!t) return;
-    if(stPending.has(id)){ // innerhalb der Wartezeit erneut angetippt: Abhaken zurücknehmen
-      stCancelPending(id); t.done = false;
-      saveClasses(); renderStundeView(); return;
-    }
-    t.done = !t.done;
-    if(t.done){
-      stPending.set(id, setTimeout(() => { stPending.delete(id); renderStundeView(); }, ST_MOVE_DELAY));
-    }
-    saveClasses(); renderStundeView();
-    if(t.done){
-      showToast(t.kind === "info" ? "Info ausgeblendet" : "Erledigt", () => {
-        stCancelPending(id); t.done = false; saveClasses(); renderStundeView();
-      });
-    }
-  }
-  function stDelete(id){
-    const list = todosOf(activeClass());
-    const i = list.findIndex(t => t.id === id); if(i < 0) return;
-    const t = list.splice(i, 1)[0];
-    stCancelPending(id);
-    saveClasses(); renderStundeView();
-    showToast("Gelöscht", () => { list.splice(Math.min(i, list.length), 0, t); saveClasses(); renderStundeView(); });
-  }
-
-  stView.querySelectorAll(".st-add").forEach(form => {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if(form === naForm && stNa.open){ stNaSubmit(); return; }
-      const input = form.querySelector("input");
-      stAdd(form.closest(".st-col").dataset.kind, input.value);
-      input.value = ""; input.focus(); // Fokus bleibt im Feld: mehrere Einträge hintereinander tippen
-    });
-  });
-  stView.addEventListener("click", (e) => {
-    const li = e.target.closest(".st-item");
-    if(e.target.closest(".st-check") && li) stToggleDone(li.dataset.id);
-    else if(e.target.closest(".st-del") && li) stDelete(li.dataset.id);
-    else if(e.target.closest(".st-text") && li && li.dataset.type === "nacharbeit" && !li.classList.contains("done")) stNaEdit(li.dataset.id);
-    else if(e.target.closest(".st-done-toggle")){
-      const kind = e.target.closest(".st-col").dataset.kind;
-      stDoneOpen[kind] = !stDoneOpen[kind]; renderStundeView();
-    }
-  });
-  // Text direkt in der Zeile bearbeiten
-  stView.addEventListener("focusout", (e) => {
-    const el = e.target.closest(".st-text"); if(!el) return;
-    const t = stFind(el.closest(".st-item").dataset.id); if(!t) return;
-    const v = el.textContent.trim().replace(/\s+/g, " ");
-    if(v && v !== t.text){ t.text = v; saveClasses(); }
-    el.textContent = t.text;
-  });
-  stView.addEventListener("keydown", (e) => {
-    const el = e.target.closest(".st-text"); if(!el) return;
-    if(e.key === "Enter"){ e.preventDefault(); el.blur(); }
-    else if(e.key === "Escape"){ el.textContent = stFind(el.closest(".st-item").dataset.id).text; el.blur(); }
-  });
-  stView.addEventListener("paste", (e) => {
-    if(!e.target.closest(".st-text")) return;
-    e.preventDefault();
-    document.execCommand("insertText", false, (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " "));
-  });
-
-  // ---- Verschieben per Pointer-Events (Touch + Maus), Griff links an jeder Zeile ----
-  // Die Originalzeile bleibt im DOM (ausgeblendet), ein Platzhalter markiert die Zielposition.
-  stView.addEventListener("pointerdown", (e) => {
-    const grip = e.target.closest(".st-grip");
-    if(!grip || (e.pointerType === "mouse" && e.button !== 0)) return;
-    e.preventDefault();
-    stStartDrag(e, grip.closest(".st-item"));
-  });
-
-  function stStartDrag(e, li){
-    const rect = li.getBoundingClientRect();
-    const startX = e.clientX, offY = e.clientY - rect.top;
-    const ghost = li.cloneNode(true);
-    ghost.className = "st-item st-ghost";
-    ghost.style.width = rect.width + "px"; ghost.style.left = rect.left + "px"; ghost.style.top = rect.top + "px";
-    document.body.appendChild(ghost);
-    const ph = document.createElement("li");
-    ph.className = "st-ph"; ph.style.height = rect.height + "px";
-    li.parentNode.insertBefore(ph, li);
-    li.classList.add("dragging");
-    document.body.style.userSelect = "none"; document.body.style.webkitUserSelect = "none";
-
-    let x = e.clientX, y = e.clientY, raf = 0;
-    // Nacharbeiten bilden eine eigene Gruppe unten in der Info-Spalte: sie bleiben in dieser Gruppe,
-    // und andere Einträge können nie unterhalb davon landen.
-    const isNa = li.dataset.type === "nacharbeit";
-    function place(){
-      for(const el of document.elementsFromPoint(x, y)){
-        if(el.closest(".st-ph")) break; // Platzhalter liegt schon unter dem Zeiger
-        const it = el.closest(".st-open > .st-item, .st-na-list > .st-item");
-        if(it && it !== li && it.parentNode.classList.contains("st-na-list") === isNa){
-          const r = it.getBoundingClientRect();
-          it.parentNode.insertBefore(ph, y < r.top + r.height / 2 ? it : it.nextSibling);
-          break;
-        }
-        const col = el.closest(".st-col");
-        if(col){
-          const ul = isNa ? col.querySelector(".st-na-list") : col.querySelector(".st-open");
-          if(ul){
-            if(y < ul.getBoundingClientRect().top) ul.insertBefore(ph, ul.firstChild); else ul.appendChild(ph);
-          }
-          break;
-        }
-      }
-      stView.querySelectorAll(".st-col").forEach(c => c.classList.toggle("drop", c === ph.closest(".st-col")));
-    }
-    function tick(){
-      if(y < 70) window.scrollBy(0, -12); else if(y > window.innerHeight - 70) window.scrollBy(0, 12);
-      place();
-      raf = requestAnimationFrame(tick);
-    }
-    function onMove(ev){
-      x = ev.clientX; y = ev.clientY;
-      ghost.style.left = (rect.left + x - startX) + "px"; ghost.style.top = (y - offY) + "px";
-    }
-    function finish(commit){
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onCancel);
-      cancelAnimationFrame(raf);
-      ghost.remove();
-      document.body.style.userSelect = ""; document.body.style.webkitUserSelect = "";
-      stView.querySelectorAll(".st-col").forEach(c => c.classList.remove("drop"));
-      li.classList.remove("dragging");
-      if(commit && ph.parentNode) ph.replaceWith(li); else ph.remove();
-      if(commit){
-        // Neue Reihenfolge und Art (Info/ToDo) aus dem DOM übernehmen; erledigte Einträge behalten ihren Platz hinten
-        const list = todosOf(activeClass());
-        const byId = new Map(list.map(t => [t.id, t]));
-        const next = [];
-        ["info", "todo"].forEach(kind => {
-          stCol(kind).querySelectorAll(".st-open > .st-item, .st-na-list > .st-item").forEach(r => {
-            const t = byId.get(r.dataset.id);
-            if(t){ t.kind = kind; next.push(t); byId.delete(t.id); }
-          });
-        });
-        list.forEach(t => { if(byId.has(t.id)) next.push(t); });
-        list.splice(0, list.length, ...next);
-        saveClasses();
-      }
-      renderStundeView();
-    }
-    function onUp(){ finish(true); }
-    function onCancel(){ finish(false); }
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onCancel);
-    raf = requestAnimationFrame(tick);
-  }
 
   // ==================================================================
   // ---- Checklisten (mehrere pro Klasse, unabhängig vom Tagesdatum) ----
@@ -3725,9 +3326,11 @@ sonstVorschlaege.length = 0;
     document.getElementById("clHideYes").addEventListener("click", () => {
       hideChecklist(cl.id);
       banner.classList.remove("show");
+      sendeAnWidget(true);
     });
     document.getElementById("clHideNo").addEventListener("click", () => {
       banner.classList.remove("show");
+      sendeAnWidget(true);
     });
   }
 
@@ -3779,6 +3382,64 @@ sonstVorschlaege.length = 0;
     clArchiveOpen = !clArchiveOpen;
     renderClToolbar();
   });
+
+  // ---- Erinnerungen: offene Checklisten per URL-Schema an das Scriptable-Skript (scriptable-sync.js) senden ----
+  // Es werden nur Klasse, Listenname und Zähler übergeben (keine Schülernamen). Der Weg
+  // läuft komplett auf dem Gerät: scriptable:///run/<Skript>?klassentool=<JSON>.
+  const WIDGET_SCRIPT_KEY = "klassentool_sync_skript";
+  function widgetScriptName(){
+    try{ return (localStorage.getItem(WIDGET_SCRIPT_KEY) || "").trim(); }catch(e){ return ""; }
+  }
+  function offeneChecklistenPayload(){
+    const listen = [];
+    classes.forEach(c => {
+      const pup = c.pupils || [];
+      if(!pup.length) return;
+      (c.checklisten || []).forEach(cl => {
+        if(cl.hidden) return;
+        const offen = pup.filter(p => !((cl.items || {})[p] || {}).checked).length;
+        if(offen > 0) listen.push({ id: c.id + "/" + cl.id, klasse: c.name, name: cl.name, offen, gesamt: pup.length });
+      });
+    });
+    return { format: "klassentool-checklisten", version: 1, stand: new Date().toISOString(), listen };
+  }
+  const WIDGET_AUTO_KEY = "klassentool_widget_auto";
+  function widgetAutoAn(){
+    try{ return localStorage.getItem(WIDGET_AUTO_KEY) !== "0"; }catch(e){ return true; }
+  }
+  // auto=true: Aufruf nach "Liste komplett abgehakt" – nur wenn der Schalter an ist und
+  // der Skriptname schon bekannt ist (kein Eingabedialog mitten in der Erfassung).
+  function sendeAnWidget(auto){
+    if(auto === true && (!widgetAutoAn() || !widgetScriptName())) return;
+    let skript = widgetScriptName();
+    if(!skript){
+      const eingabe = prompt("Wie heißt dein Scriptable-Skript für die Erinnerungen?", "KT-Sync");
+      if(!eingabe || !eingabe.trim()) return;
+      skript = eingabe.trim();
+      try{ localStorage.setItem(WIDGET_SCRIPT_KEY, skript); }catch(e){}
+      const feld = document.getElementById("widgetScriptName");
+      if(feld) feld.value = skript;
+    }
+    const json = JSON.stringify(offeneChecklistenPayload());
+    window.location.href = "scriptable:///run/" + encodeURIComponent(skript) + "?klassentool=" + encodeURIComponent(json);
+  }
+  (function initWidgetSettings(){
+    const feld = document.getElementById("widgetScriptName");
+    feld.value = widgetScriptName();
+    feld.addEventListener("change", () => {
+      try{ localStorage.setItem(WIDGET_SCRIPT_KEY, feld.value.trim()); }catch(e){}
+    });
+    document.getElementById("widgetSendBtn").addEventListener("click", () => {
+      try{ localStorage.setItem(WIDGET_SCRIPT_KEY, feld.value.trim()); }catch(e){}
+      sendeAnWidget();
+    });
+    const chk = document.getElementById("widgetAutoChk");
+    chk.checked = widgetAutoAn();
+    chk.addEventListener("change", () => {
+      try{ localStorage.setItem(WIDGET_AUTO_KEY, chk.checked ? "1" : "0"); }catch(e){}
+    });
+    document.getElementById("clWidgetBtn").addEventListener("click", () => sendeAnWidget());
+  })();
 
   function applyDataMode(mode){
     dataMode = mode;
@@ -3983,7 +3644,7 @@ sonstVorschlaege.length = 0;
 
   renderClassTabs();
   applyDate(todayISO());
-  setView("stunde"); // App startet auf der Stunde-Ansicht
+  setView("erfassung"); // App startet auf der Erfassung
 
   // ---- Automatischer Datumswechsel, wenn das Tool über Mitternacht hinaus geöffnet bleibt ----
   let trackedToday = todayISO();
