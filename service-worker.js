@@ -1,9 +1,10 @@
-const CACHE_NAME = "klassentool-v9";
+const CACHE_NAME = "klassentool-v10";
 const ASSETS = [
   "./",
   "./index.html",
   "./zufall.html",
   "./karten.html",
+  "./webuntis-bookmarklet.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

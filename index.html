@@ -135,6 +135,8 @@
     height:28px; display:inline-flex; align-items:center; padding:0 16px; font-size:12.5px; font-weight:700; cursor:pointer;
   }
   .cl-overview-btn:active{ transform:scale(0.97); }
+  .cl-untis-btn{ flex-shrink:0; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); height:28px; padding:0 10px; font-size:12px; font-weight:700; cursor:pointer; }
+  .cl-untis-btn:active{ transform:scale(0.97); }
   .cl-archive-panel{ display:none; margin:0 18px 12px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:2px 12px; }
   .cl-archive-panel.show{ display:block; }
   .cl-archive-row{ display:flex; align-items:center; justify-content:space-between; padding:8px 0; font-size:13px; border-bottom:1px solid var(--line); }
@@ -644,6 +646,7 @@ width: 28px; height: 24px;}
     <input type="date" id="datePicker">
     <button class="today-btn" id="todayBtn">Heute</button>
   </div>
+  <button class="cl-untis-btn" id="untisBtn" title="HA und Material des gewählten Tages nach WebUntis übertragen">Nach WebUntis</button>
   <button class="cl-overview-btn" id="overviewBtn">Übersicht</button>
 </div>
 <div class="cl-archive-panel" id="clArchivePanel"></div>
@@ -900,6 +903,25 @@ width: 28px; height: 24px;}
     <div class="ov-legend" id="ovLegend"><span class="ov-legend-swatch"></span>Grün = erledigt (zum Markieren auf ein Datum tippen)</div>
     <div class="ov-panel" id="ovCatPanel"></div>
     <div class="ov-panel" id="ovMuendlPanel" style="display:none;"></div>
+  </div>
+</div>
+
+<div class="sheetoverlay" id="untisOverlay">
+  <div class="sheet">
+    <button class="close" id="closeUntis">Schließen ✕</button>
+    <h2 id="untisTitle">Nach WebUntis</h2>
+    <div class="settings-section">
+      <h3>1. Einträge kopieren</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">Kopiert fehlende Hausaufgaben und fehlendes Material der aktuellen Klasse für den in der Erfassung gewählten Tag.</p>
+      <p id="untisAnzahl" style="font-size:13px; margin:10px 0;"></p>
+      <button id="untisCopyBtn" class="today-btn" style="padding:9px 14px;">Für WebUntis kopieren</button>
+    </div>
+    <div class="settings-section">
+      <h3>2. Bookmarklet (einmal einrichten)</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">Bookmarklet kopieren, im Browser ein beliebiges Lesezeichen anlegen und dessen Adresse durch den kopierten Text ersetzen. Dann in WebUntis eine Stunde öffnen, das Lesezeichen antippen und die Einträge einfügen. Gespeichert wird in WebUntis immer von dir selbst.</p>
+      <button id="untisBmBtn" class="today-btn" style="padding:9px 14px;">Bookmarklet kopieren</button>
+    </div>
+    <textarea id="untisFallback" readonly style="display:none; width:100%; box-sizing:border-box; height:120px; font-size:11px;"></textarea>
   </div>
 </div>
 
@@ -2150,6 +2172,66 @@ width: 28px; height: 24px;}
 
   document.getElementById("exportCsvBtn").addEventListener("click", exportAllDataCSV);
 
+  // ---- WebUntis: HA/Material als Text kopieren, den webuntis-bookmarklet.js einliest ----
+  function untisEintraege(){
+    const c = activeClass();
+    const datum = currentDate();
+    const day = (c.data || {})[datum] || {};
+    const eintraege = [];
+    const add = (p, art, material) => {
+      const { vorname, nachname } = splitPupilName(p);
+      eintraege.push({ klasse: c.name, datum, art, material, vorname, nachname });
+    };
+    (day.hw || []).forEach(p => add(p, "ha", ""));
+    Object.keys(day.mat || {}).forEach(p => {
+      const key = day.mat[p];
+      add(p, "mat", (matByKey[key] && matByKey[key].label) || key);
+    });
+    return eintraege;
+  }
+  function untisAnzahlAktualisieren(){
+    const e = untisEintraege();
+    const ha = e.filter(x => x.art === "ha").length;
+    document.getElementById("untisAnzahl").textContent = `${ha} × Hausaufgaben, ${e.length - ha} × Material`;
+    document.getElementById("untisCopyBtn").disabled = e.length === 0;
+  }
+  function untisKopieren(text, meldung){
+    const feld = document.getElementById("untisFallback");
+    const manuell = () => {
+      feld.style.display = "block";
+      feld.value = text;
+      feld.select();
+      showToast("Bitte den markierten Text unten von Hand kopieren.");
+    };
+    if(!navigator.clipboard) return manuell();
+    navigator.clipboard.writeText(text).then(() => { feld.style.display = "none"; showToast(meldung); }, manuell);
+  }
+  // Der Bookmarklet-Code wird schon beim Öffnen geladen, weil Safari das Kopieren
+  // nur direkt beim Antippen erlaubt (nicht erst nach einem Netzwerkzugriff).
+  let untisBookmarklet = "";
+  document.getElementById("untisBtn").addEventListener("click", () => {
+    document.getElementById("untisTitle").textContent = `Nach WebUntis – ${activeClass().name}, ${weekdayLabelFor(currentDate())} ${shortDate(currentDate())}`;
+    document.getElementById("untisFallback").style.display = "none";
+    untisAnzahlAktualisieren();
+    document.getElementById("untisOverlay").classList.add("show");
+    fetch("./webuntis-bookmarklet.js")
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(code => { untisBookmarklet = "javascript:" + encodeURIComponent(code); })
+      .catch(() => {});
+  });
+  document.getElementById("untisCopyBtn").addEventListener("click", () => {
+    const payload = { format: "klassentool-webuntis", version: 1, eintraege: untisEintraege() };
+    untisKopieren(JSON.stringify(payload), "Einträge kopiert.");
+  });
+  document.getElementById("untisBmBtn").addEventListener("click", () => {
+    if(!untisBookmarklet){ showToast("Bookmarklet noch nicht geladen, bitte gleich nochmal."); return; }
+    untisKopieren(untisBookmarklet, "Bookmarklet kopiert.");
+  });
+  document.getElementById("closeUntis").addEventListener("click", () => document.getElementById("untisOverlay").classList.remove("show"));
+  document.getElementById("untisOverlay").addEventListener("click", (e) => {
+    if(e.target.id === "untisOverlay") e.target.classList.remove("show");
+  });
+
   // ---- Komplettsicherung (JSON): wirklich alles, inkl. Sitzpläne und Checklisten ----
   async function exportAllDataJSON(){
     const payload = {
@@ -3361,6 +3443,7 @@ sonstVorschlaege.length = 0;
     const toolbarLeft = document.getElementById("clToolbarLeft");
     const archiveLine = document.getElementById("clArchiveLine");
     toolbarLeft.classList.toggle("show", dataMode === "checklisten");
+    document.getElementById("untisBtn").style.display = dataMode === "checklisten" ? "none" : "";
     if(dataMode !== "checklisten"){
       document.getElementById("clArchivePanel").classList.remove("show");
       return;
